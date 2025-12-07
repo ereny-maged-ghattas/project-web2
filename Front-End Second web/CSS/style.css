@@ -1,0 +1,1826 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2933;
+  background-color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* ================== TOP HEADER ================== */
+.top-header {
+  background: #fcfcfc;
+  color: #0a0a0b;
+  font-size: 15px;
+}
+
+.top-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+}
+
+/* العناصر (روابط + أيقونات) */
+.top-header a {
+  color: #070707;
+  margin-right: 16px;
+  position: relative;
+  padding: 2px 6px;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* الخطين يمين ويسار */
+.top-header a::before,
+.top-header a::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 0;
+  background: #2563eb;
+  transition: height 0.25s ease;
+}
+
+/* الخط اليسار ينزل من أعلى لأسفل */
+.top-header a::before{
+  left: 0;
+  top: 0;
+  transform-origin: top;
+}
+
+/* الخط اليمين يطلع من أسفل لأعلى */
+.top-header a::after{
+  right: 0;
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+/* Hover animation */
+.top-header a:hover::before,
+.top-header a:hover::after {
+  height: 100%;
+}
+
+/* تأثير دوران الأيقونة */
+.top-right i:hover {
+  color: #001eff;
+  transform: rotateY(180deg);
+}
+
+.top-right i{
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+/* =============== MAIN NAV =============== */
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.main-nav li {
+  position: relative;
+}
+
+.main-nav a {
+  color: #4b5563;
+  position: relative;
+  padding: 8px 18px;
+  display: inline-block;
+  z-index: 1;
+}
+
+/* ===== الخطين الأفقيين (أعلى + أسفل) على li ===== */
+
+.main-nav li::before,
+.main-nav li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #2563eb;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+
+/* خط أعلى: يظهر من اليسار إلى اليمين */
+.main-nav li::before {
+  top: 0;
+  transform-origin: left;
+}
+
+/* خط أسفل: يظهر من اليمين إلى اليسار */
+.main-nav li::after {
+  bottom: 0;
+  transform-origin: right;
+}
+
+/* ===== الخطين الرأسيين (يمين + يسار) على a ===== */
+
+.main-nav .d::before,
+.main-nav .d::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #2563eb;
+  transform: scaleY(0);
+  transition: transform 0.25s ease;
+}
+
+/* خط يسار: من أعلى إلى أسفل */
+.main-nav a::before {
+  left: 0;
+  transform-origin: top;
+}
+
+/* خط يمين: من أسفل إلى أعلى */
+.main-nav a::after {
+  right: 0;
+  transform-origin: bottom;
+}
+
+/* ===== تفعيل التأثير عند hover على li (بدون delay) ===== */
+
+.main-nav li:hover::before,
+.main-nav li:hover::after {
+  transform: scaleX(1);
+}
+
+.main-nav li:hover a::before,
+.main-nav li:hover a::after {
+  transform: scaleY(1);
+}
+
+/* لون مختلف للعنصر النشط كاختيار إضافي */
+.main-nav a.active {
+  color: #111827;
+}
+
+.pages-arrow {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+/* العنصر اللي فيه المنيو */
+.has-submenu {
+  position: relative;
+}
+
+/* الصندوق اللي فيه عمودين */
+.submenu {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 18px 22px;
+  min-width: 340px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+  z-index: 10;
+  border-radius: 10px;
+}
+
+/* عناوين الأعمدة (Pages / Blog) */
+.submenu-column h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  position: relative;
+}
+
+.submenu-column h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 26px;
+  height: 2px;
+  background: #d1d5db;
+}
+
+/* الروابط داخل القائمة */
+.submenu-column a {
+  display: block;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #4b5563;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* تكبير 5px تقريبًا مع تغيير لونها */
+.submenu-column a:hover {
+  color: #0b4ef8;
+  transform: scale(1.05);
+}
+
+/* إظهار القائمة عند المرور على Pages */
+.has-submenu:hover .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* header actions (search, user, bag) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.header-actions a {
+  color: #111827;
+  position: relative;
+}
+
+.header-actions a i {
+  font-size: 16px;
+}
+
+.header-actions a:hover {
+  color: #2563eb;
+}
+.header-actions i:hover {
+  color: #2563eb;
+}
+
+/* عربة التسوق – حركة الرقم */
+.header-actions .bag::after {
+  content: "2";
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+
+.header-actions .bag:hover::after {
+  transform: translateY(-4px);
+}
+/* زر Shop Now في Section Hero Promo */
+.hero-promo-text .hero-promo-link {
+  cursor: pointer;
+  transition: letter-spacing 0.25s ease;
+}
+
+/* عند Hover */
+.hero-promo-text .hero-promo-link:hover {
+  letter-spacing: 2px; /* توسع الأحرف */
+  cursor: pointer; /* علامة اليد */
+}
+
+/* ============= MAIN HEADER LAYOUT IMPROVED SPACING ============= */
+
+.main-header {
+  background: #ffffff;
+  top: 0;
+  z-index: 100;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* الشعار */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #2563eb;          /* لون الدائرة */
+  position: relative;
+  display: inline-block;
+}
+
+/* الخطين الأفقيين الأبيض داخل الدائرة */
+.logo-icon::before,
+.logo-icon::after {
+  content: "";
+  position: absolute;
+  left: 22%;                    /* هوامش من الجانبين */
+  right: 22%;
+  height: 5px;                  /* سمك الخط */
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+/* الخط العلوي */
+.logo-icon::before {
+  top: 12px;
+}
+
+/* الخط السفلي */
+.logo-icon::after {
+  bottom: 12px;
+}
+
+.logo-text {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* القائمة */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 14px; /* تباعد مناسب بين العناصر */
+}
+
+/* الروابط */
+.main-nav a {
+  font-size: 20px;
+  color: #374151;
+  font-weight: 500;
+  padding: 10px 18px;
+}
+
+/* أيقونات اليمين */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-actions i {
+  font-size: 18px;
+  color: #1f2937;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.header-actions i:hover {
+  color: #2563eb;
+}
+
+/* أيقونة السلة - رقم فوق السلة */
+.bag {
+  position: relative;
+}
+
+.bag::after {
+  content: "2";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s ease;
+}
+
+/* تحرّك الرقم فوق السلة كما في التصميم الأصلي */
+.bag:hover::after {
+  transform: translateY(-4px);
+}
+
+/* =============== HERO PROMO STRIP UNDER HEADER =============== */
+.hero-promo {
+  background: #111111;      /* أسود مثل التمبلت الأصلي */
+  color: #f9fafb;
+}
+
+.hero-promo-inner {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.hero-promo-text {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.02em;
+}
+
+
+.hero-promo-link {
+  margin-left: 10px;
+  font-weight: 500;
+  color: #83a2ff;   /* برتقالي مثل Shop Now */
+  position: relative;
+}
+
+.hero-promo-link::before,
+.hero-promo-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 14px;
+  height: 1px;
+  background: #83a2ff;
+}
+
+.hero-promo-link::before {
+  left: 0;
+}
+
+.hero-promo-link::after {
+  right: 0;
+}
+
+.hero-promo-link:hover {
+  text-decoration: none;
+}
+
+/* =============== HERO AREA =============== */
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin: 12px 0 12px;
+  color: #111827;
+}
+
+.hero-text p {
+  font-size: 14px;
+  color: #4b5563;
+  max-width: 460px;
+  margin-bottom: 24px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: #e0edff;
+  color: #1d4ed8;
+  border-radius: 999px;
+}
+
+/* =============== HERO AREA FULL-WIDTH IMAGE =============== */
+
+.hero-area {
+  position: relative;
+  width: 80%;
+  height: 360px;          /* ارتفاع مناسب مع باقي الصفحة */
+  padding: 60px 0;
+  overflow: hidden;
+  margin: auto;
+  border-radius: 20px;
+  margin-top: 40px;
+}
+
+/* الصورة تاخد العرض كله */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../Images-copy/heroimage.jpeg");
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.03);     /* بسيط لملء الأطراف */
+}
+
+/* طبقة تظليل خفيفة لتحسين قراءة النص */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(15, 23, 42, 0.70) 0%,
+    rgba(15, 23, 42, 0.40) 40%,
+    rgba(15, 23, 42, 0.10) 70%,
+    transparent 100%
+  );
+}
+
+/* الطبقة التي تحتوي على النص والكارت */
+.hero-layer {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* نص الهيرو – نفس مكانه السابق تقريبًا لكن فوق الصورة */
+.hero-text {
+  max-width: 460px;
+  color: #f9fafb;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.15);
+  color: #bfdbfe;
+}
+
+.hero-badge::before {
+  content: "\f02b"; /* fa-tag */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 11px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin: 14px 0 12px;
+  color: #ffffff;
+}
+
+.hero-text p {
+  font-size: 14px;
+  color: #e5e7eb;
+  margin-bottom: 24px;
+}
+
+/* زر الهيرو كما هو */
+.btn-primary {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.5), transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.35s ease;
+}
+
+.btn-primary::after {
+  content: "\f061"; /* arrow-right */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 12px;
+  margin-left: 8px;
+  position: relative;
+}
+
+.btn-primary:hover::before {
+  transform: translateX(0);
+}
+
+/* الكارت العائم على اليمين فوق الصورة */
+.hero-floating-card {
+  width: 260px;
+  padding: 16px 18px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.45);
+  color: #111827;
+}
+
+.hero-floating-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #2563eb;
+}
+
+.hero-floating-card h3 {
+  font-size: 15px;
+  margin: 8px 0 6px;
+}
+
+.hero-floating-card p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0 0 6px;
+}
+
+.hero-price {
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827;
+}
+
+/* =============== CATEGORY AREA =============== */
+.category-area {
+  padding: 40px 0 30px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.category-card {
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background-size: 108%;
+  background-position: center;
+  transition: background-size 0.4s ease;
+}
+
+.category-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.7));
+}
+
+.category-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #ffffff;
+  transition: transform 0.35s ease;
+}
+
+.category-inner h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.category-inner p {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+.category-cta {
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 6px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.35s ease;
+  position: relative;
+}
+
+.category-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 30px;
+  height: 2px;
+  background: #ffffff;
+}
+
+/* hover: zoom + النص يطلع + Show Now تظهر */
+.category-card:hover {
+  background-size: 120%;
+}
+
+.category-card:hover .category-inner {
+  transform: translateY(-14px);
+}
+
+.category-card:hover .category-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* specific images */
+.category-residential {
+  background-image: url("../Images-copy/category1.jpeg");
+}
+
+.category-rentals {
+  background-image: url("../Images-copy/category2.jpeg");
+}
+
+.category-commercial {
+  background-image: url("../Images-copy/category3.jpeg");
+}
+
+/* =============== SECTION HEADER =============== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  position: relative;
+  font-size: 22px;
+  margin: 0;
+}
+
+.section-header h2::before,
+.section-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.section-header h2::before {
+  left: 0;
+  width: 30px;
+}
+
+.section-header h2::after {
+  left: 35px;
+  width: 10px;
+  background: #93c5fd;
+}
+
+/* tabs */
+.section-tabs {
+  display: flex;
+  gap: 18px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #6b7280;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.tab.active {
+  color: #111827;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.2s ease;
+}
+
+.tab.active::after {
+  width: 100%;
+}
+
+/* arrows used in multiple sections */
+.section-arrows {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.slider-arrow i {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.slider-arrow.prev {
+  left: -18px;
+}
+
+.slider-arrow.next {
+  right: -18px;
+}
+
+.trending-area,
+.more-properties,
+.testimonial-area {
+  position: relative;
+}
+
+/* testimonial arrows slightly أسفل */
+.testimonial-arrows {
+  top: 60%;
+}
+
+/* ====== SHARED CARD STYLES (Trending + May Like) ====== */
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.property-card {
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 45px rgba(15, 23, 42, 0.18);
+}
+
+/* الصورة العامة */
+.property-thumb {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.property-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* البادج */
+.badge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #ffffff;
+  z-index: 6;
+}
+
+.badge-sale {
+  background: #16a34a;
+}
+
+.badge-rent {
+  background: #f97316;
+}
+
+.badge-commercial {
+  background: #0f172a;
+}
+
+/* نص الكارت */
+.property-body {
+  padding: 14px 16px 16px;
+}
+
+.property-body h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.property-location {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.property-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.property-price {
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+}
+
+.property-old-price {
+  font-size: 12px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+/* أيقونات (Cart - Heart - Zoom) */
+.product-actions {
+  position: absolute;
+  left: 50%;
+  bottom: -60px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 7;
+  transition: bottom 0.35s ease;
+}
+
+.product-actions a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #111827;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.product-actions a:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* =============== TRENDING THIS WEEK SECTION =============== */
+
+.trending-area {
+  padding: 20px 0 40px;
+  position: relative;
+}
+
+/* عنوان القسم + التابات */
+.trending-area .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.trending-area .section-header h2 {
+  position: relative;
+  font-size: 22px;
+  margin: 0;
+}
+
+.trending-area .section-header h2::before,
+.trending-area .section-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.trending-area .section-header h2::before {
+  left: 0;
+  width: 30px;
+}
+
+.trending-area .section-header h2::after {
+  left: 35px;
+  width: 10px;
+  background: #93c5fd;
+}
+
+/* التابات */
+.trending-area .section-tabs {
+  display: flex;
+  gap: 18px;
+}
+
+.trending-area .tab {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #6b7280;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.trending-area .tab.active {
+  color: #111827;
+}
+
+.trending-area .tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #2563eb;
+  transition: width 0.2s ease;
+}
+
+.trending-area .tab.active::after {
+  width: 100%;
+}
+
+/* شبكة الكروت */
+.trending-area .property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* تأثير FLIP على الصور */
+.trending-area .property-thumb {
+  perspective: 800px;
+}
+
+/* صورتين: default + hover */
+.trending-area .property-thumb .default-img,
+.trending-area .property-thumb .hover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+
+/* الصورة الأصلية */
+.trending-area .property-thumb .default-img {
+  z-index: 1;
+}
+
+/* الصورة الثانية تبدأ مقلوبة */
+.trending-area .property-thumb .hover-img {
+  z-index: 2;
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+/* Hover: الصورة الأولى تلف وتختفي – الثانية تلف وتظهر */
+.trending-area .property-card:hover .property-thumb .default-img {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+.trending-area .property-card:hover .property-thumb .hover-img {
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+/* إظهار أيقونات الأكشن عند الهوفر */
+.trending-area .property-card:hover .product-actions {
+  bottom: 16px;
+}
+
+/* الأسهم على الجانبين */
+.trending-area .section-arrows {
+  position: absolute;
+  top: 50%;
+  left: 30;
+  right: 30;
+  pointer-events: none;
+}
+
+.trending-area .slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #cacbff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.trending-area .slider-arrow i {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.trending-area .slider-arrow.prev {
+  left: 80px;
+}
+
+.trending-area .slider-arrow.next {
+  right: 80px;
+}
+
+/* =============== TESTIMONIAL =============== */
+.testimonial-area {
+  padding: 40px 0 50px;
+  background: #f0f3f7;
+}
+
+.testimonial-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 30px;
+}
+
+.testimonial-text h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 32px;
+}
+
+.testimonial-text h2::before {
+  content: "\f10d"; /* quote-left */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 22px;
+  color: #2563eb;
+  position: absolute;
+  left: 0;
+  top: -2px;
+}
+
+.testimonial-text p {
+  font-size: 14px;
+  color: #4b5563;
+  max-width: 520px;
+}
+
+.testimonial-person {
+  text-align: center;
+}
+
+.testimonial-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background-image: url("../Images-copy/person.avif");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.testimonial-photo::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+  border: 2px dashed #2563eb;
+  opacity: 0.6;
+}
+
+.testimonial-person h4 {
+  margin: 0;
+}
+
+.testimonial-person span {
+  font-size: 13px;
+  color: #6b7280;
+}
+.testimonial-arrows .section-arrows {
+  position: absolute;
+  top: 50%;
+  left: 50;
+  right: 50;
+  pointer-events: none;
+}
+
+.testimonial-arrows .slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #cacbff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.testimonial-arrows .slider-arrow i {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.testimonial-arrows .slider-arrow.prev {
+  left: 110px;
+}
+
+.testimonial-arrows .slider-arrow.next {
+  right: 100px;
+}
+
+/* =============== YOU MAY LIKE SECTION =============== */
+
+.more-properties {
+  padding: 30px 0 40px;
+  position: relative;
+}
+
+/* عنوان القسم */
+.more-properties .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+
+.more-properties .section-header h2 {
+  position: relative;
+  font-size: 22px;
+  margin: 0;
+}
+
+.more-properties .section-header h2::before,
+.more-properties .section-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 999px;
+  background: #2563eb;
+}
+
+.more-properties .section-header h2::before {
+  left: 0;
+  width: 30px;
+}
+
+.more-properties .section-header h2::after {
+  left: 35px;
+  width: 10px;
+  background: #93c5fd;
+}
+
+/* شبكة الكروت */
+.more-properties .property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* MAY LIKE SECTION – SMOOTH ENTER & EXIT */
+.more-properties .property-thumb {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.more-properties .property-thumb .default-img,
+.more-properties .property-thumb .hover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* الصورة الثانية – تبدأ فوق */
+.more-properties .property-thumb .hover-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(-100%);
+  opacity: 0;
+  z-index: 2;
+}
+
+/* السحر هنا 👇 */
+.more-properties .property-thumb .hover-img,
+.more-properties .property-thumb .default-img {
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+/* عند hover: التانية تنزل – الأولى تكبر */
+.more-properties .property-card:hover .property-thumb .hover-img {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.more-properties .property-card:hover .property-thumb .default-img {
+  transform: scale(1.07);
+}
+.property-card:hover h3 {
+  color: #2563eb;
+  transition: color 0.3s ease;
+}
+/* إظهار أكشن الأيقونات عند الهوفر */
+.more-properties .property-card:hover .product-actions {
+  bottom: 16px;
+}
+
+/* الأسهم على الجانبين */
+.more-properties .section-arrows {
+  position: absolute;
+  top: 50%;
+  left: 30;
+  right: 30;
+  pointer-events: none;
+}
+
+.more-properties .slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #cacbff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.more-properties .slider-arrow i {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.more-properties .slider-arrow.prev {
+  left: 80px;
+}
+
+.more-properties .slider-arrow.next {
+  right: 80px;
+}
+/* =============== LATEST NEWS =============== */
+.latest-news {
+  padding: 30px 0 50px;
+  background: #f0f3f7;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.news-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.news-thumb {
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.news-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.45), transparent 45%);
+}
+
+.news-1 {
+  background-image: url("../Images-copy/NEWS1.jpeg");
+}
+
+.news-2 {
+  background-image: url("../Images-copy/NEWS2.jpeg");
+}
+
+.news-3 {
+  background-image: url("../Images-copy/NEWS3.jpeg");
+}
+
+.news-body {
+  padding: 16px 18px 18px;
+}
+
+.news-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #2563eb;
+}
+
+.news-body h3 {
+  margin: 6px 0 8px;
+  font-size: 15px;
+}
+
+.news-body p {
+  font-size: 13px;
+  color: #4d535e;
+  margin: 0 0 10px;
+}
+
+.news-link {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d4ed8;
+  position: relative;
+}
+
+.news-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: #1d4ed8;
+  transition: width 0.2s ease;
+}
+
+.news-link:hover::after {
+  width: 100%;
+}
+.more-properties .property-thumb .hover-img {
+  transform: translateY(-100%);
+}
+.more-properties .property-card:hover .property-thumb .hover-img {
+  transform: translateY(0);
+  opacity: 1;
+}
+.more-properties .property-card:hover .property-thumb .default-img {
+  transform: scale(1.05);
+}
+
+/* ===== Latest News Hover Effects ===== */
+
+/* تحديد الحاوية لضمان عدم خروج الصورة خارج حدود البطاقة */
+.news-card {
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+/* تكبير الصورة عند الـ Hover */
+.news-card:hover .news-thumb {
+  transform: scale(1.05);
+}
+
+/* لأن بعض الخلفيات تستخدم background-image */
+.news-thumb {
+  transition: transform 0.35s ease;
+}
+
+/* تغيير لون العنوان عند الـ Hover */
+.news-card:hover h3 {
+  color: #2563eb; /* اخترت الأزرق مثل أزرار الموقع */
+  transition: color 0.25s ease;
+}
+
+/* تأثير Hover على read more */
+.news-link {
+  display: inline-block;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.news-link:hover {
+  transform: scale(1.10); /* تكبير 10% */
+  color: #1d4ed8; /* لون أجمل عند hover */
+}
+
+/* =============== FEATURES ROW =============== */
+.features-area {
+  padding: 30px 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.feature-item {
+  text-align: center;
+  padding: 18px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  position: relative;
+  background: #ffffff;
+}
+
+/* =============== FEATURES ICON SCROLL EFFECT ONLY =============== */
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.feature-icon i {
+  font-size: 22px;
+  color: rgba(34, 95, 227, 0.6);
+  
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Scroll Effect عند وضع الماوس */
+.feature-item:hover .feature-icon i {
+  transform: translateY(-8px);
+  color: rgb(34, 95, 227); /* يظل لونه كما هو */
+}
+
+/* =============== SUBSCRIBE AREA =============== */
+.subscribe-area {
+  padding: 40px 0 50px;
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.subscribe-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.subscribe-text h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  position: relative;
+  padding-left: 26px;
+}
+
+.subscribe-text h2::before {
+  content: "\f0e0"; /* envelope */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 18px;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: #60a5fa;
+}
+
+.subscribe-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+/* فورم الاشتراك + الأيقونات */
+.subscribe-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.subscribe-input-wrap {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  border-radius: 999px;
+  border: none;
+  padding: 11px 16px;
+  font-size: 13px;
+}
+
+/* زر Subscribe بتكبير 5px تقريبًا */
+.subscribe-form .btn-primary {
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 13px;
+  transition: transform 0.2s ease;
+}
+
+.subscribe-form .btn-primary:hover {
+  transform: scale(1.05);
+}
+
+/* الأيقونات بجانب زر الاشتراك */
+.subscribe-social {
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-social i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.subscribe-social i:hover {
+  background: #ffffff;
+  color: #111827;
+  transform: translateY(-2px);
+}
+
+/* =============== FOOTER =============== */
+.site-footer {
+  position: relative;
+  background-image: url("../Images-copy/footerphoto.avif");
+  background-size: cover;
+  background-position: center;
+  color: #e5e7eb;
+}
+
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.9);
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 40px 0 10px;
+}
+
+.footer-col h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.footer-col ul li {
+  margin-bottom: 6px;
+}
+
+.footer-col a {
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 14px 0 20px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+/* FOOTER LOGO HORIZONTAL */
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; /* حقل زائد للوجو */
+  gap: 20px;
+  padding: 40px 0 10px;
+}
+
+/* اللوجو: أفقي */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* دائرة اللوجو */
+.footer-logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #2563eb;
+  position: relative;
+  display: inline-block;
+}
+
+/* الخطين الأبيض داخل الدائرة */
+.footer-logo-icon::before,
+.footer-logo-icon::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  height: 5px;
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.footer-logo-icon::before {
+  top: 14px;
+}
+
+.footer-logo-icon::after {
+  bottom: 14px;
+}
+
+/* نص اللوجو */
+.footer-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
